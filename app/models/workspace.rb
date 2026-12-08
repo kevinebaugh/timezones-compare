@@ -76,7 +76,7 @@ class Workspace < ApplicationRecord
     else
       outside = person[:team_id].present? && person[:team_id] != slack_team_id
       attrs = person.except(:external_id, :team_id)
-      member.update!(attrs.merge(name: person[:name].presence || person[:external_id], guest: person[:guest] == true || outside))
+      member.update!(attrs.merge(name: person[:name].presence || person[:external_id], guest: person[:guest] == true || outside, outside:))
     end
     member
   end
@@ -123,7 +123,7 @@ class Workspace < ApplicationRecord
 
   # Notification schedules for everyone: batched, 50 people per call.
   def sync_availability!(source: Sources::Slack.new)
-    people = members.people.order(:id).limit(MAX_SCHEDULE_LOOKUPS).to_a
+    people = members.people.where(outside: false).order(:id).limit(MAX_SCHEDULE_LOOKUPS).to_a
     return true if people.empty?
 
     synced = with_source_token do |token|

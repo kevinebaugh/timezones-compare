@@ -1,5 +1,9 @@
 # What's changed, newest first. Add new entries at the top.
 # kind: new, improved or fixed.
+- date: 2026-12-08
+  changes:
+    - kind: improved
+      text: "Channel boards now include people from other organizations in shared Slack channels, in their own time zones. They still can't sign in, and they don't appear on your workspace's Everyone board."
 - date: 2026-11-16
   changes:
     - kind: improved

@@ -28,6 +28,7 @@ class ChannelTest < ActiveSupport::TestCase
 
   test "a channel's members load the first time its board is opened, then refresh in the background" do
     stub_slack("conversations.members", ok: true, members: %w[UKEV UNOOR UNOBODY])
+    stub_slack("users.info", ok: false, error: "user_not_found")
     design.ensure_members!(token_user: @kev)
     assert_equal [ "Kev", "Noor Aziz" ], design.reload.members.map(&:name).sort
     assert_not design.members_stale?
@@ -35,6 +36,44 @@ class ChannelTest < ActiveSupport::TestCase
     travel 10.minutes do
       assert_enqueued_with(job: SyncChannelMembersJob) { design.ensure_members!(token_user: @kev) }
     end
+  end
+
+  test "people from other orgs in a shared channel are looked up and shown on its board only" do
+    stub_slack("conversations.members", ok: true, members: %w[UKEV UPARTNER])
+    stub_request(:post, "https://slack.com/api/users.info").with(body: hash_including("user" => "UPARTNER"))
+      .to_return(body: { ok: true, user: slack_user("UPARTNER", name: "Sam Partner", tz: "Europe/London", team_id: "TOTHER") }.to_json,
+                 headers: { "Content-Type" => "application/json" })
+
+    design.ensure_members!(token_user: @kev)
+    luke = @workspace.members.find_by!(slack_user_id: "UPARTNER")
+    assert luke.outside? && luke.guest?
+    assert_equal "Europe/London", luke.tz
+    assert_includes Board.from_channel(@kev, design).members, luke
+    assert_not_includes Board.everyone(@kev).members, luke
+    assert_not_includes @workspace.members.colleagues, luke
+  end
+
+  test "outside people are refreshed after a day, not on every sync" do
+    stub_slack("conversations.members", ok: true, members: %w[UPARTNER])
+    info = stub_slack("users.info", ok: true, user: slack_user("UPARTNER", name: "Sam", tz: "Europe/London", team_id: "TOTHER"))
+
+    design.refresh_members!("xoxp")
+    design.refresh_members!("xoxp")
+    assert_requested info, times: 1
+
+    travel 25.hours do
+      stub_slack("users.info", ok: true, user: slack_user("UPARTNER", name: "Sam", tz: "America/Denver", team_id: "TOTHER"))
+      design.refresh_members!("xoxp")
+      assert_equal "America/Denver", @workspace.members.find_by!(slack_user_id: "UPARTNER").tz
+    end
+  end
+
+  test "someone Slack won't describe is left out without failing the channel" do
+    stub_slack("conversations.members", ok: true, members: %w[UKEV UGONE])
+    stub_slack("users.info", ok: false, error: "user_not_found")
+    design.refresh_members!("xoxp")
+    assert_equal [ "Kev" ], design.reload.members.map(&:name)
+    assert_not @workspace.members.exists?(slack_user_id: "UGONE")
   end
 
   test "my own channels come from my token, among channels we know" do

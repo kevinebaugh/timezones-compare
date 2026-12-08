@@ -4,6 +4,10 @@
 class Channel < ApplicationRecord
   KEY_PREFIX = "~" # never valid in Slack channel names or group handles
   MAX_MEMBERS = 2_000
+  # People from other orgs (Slack Connect) aren't in the workspace roster, so
+  # they're looked up one by one. Capped per sync; the rest come next time.
+  MAX_OUTSIDE_LOOKUPS = 50
+  OUTSIDE_FRESH_FOR = 1.day
 
   belongs_to :workspace
   has_many :channel_memberships, dependent: :delete_all
@@ -16,6 +20,13 @@ class Channel < ApplicationRecord
 
   def members_stale?
     members_synced_at.nil? || members_synced_at < Workspace::FRESH_FOR.ago
+  end
+
+  # Fetch who's in the channel from Slack, including people from other orgs.
+  def refresh_members!(token, source: Sources::Slack.new)
+    slack_ids = source.channel_members(token, slack_channel_id, limit: MAX_MEMBERS)
+    import_outside_people(source, token, slack_ids)
+    import_members!(slack_ids)
   end
 
   # Replace who's in the channel with what Slack says now.
@@ -34,11 +45,24 @@ class Channel < ApplicationRecord
     return unless members_stale?
     return SyncChannelMembersJob.perform_later(self) if members_synced_at
 
-    workspace.with_source_token(prefer: token_user) do |token|
-      import_members!(Sources::Slack.new.channel_members(token, slack_channel_id, limit: MAX_MEMBERS))
-    end
+    workspace.with_source_token(prefer: token_user) { refresh_members!(it) }
   rescue Sources::Base::Error, Faraday::Error => e
     Rails.logger.warn("Channel #{id} members failed: #{e.class}: #{e.message}")
     Rails.error.report(e, handled: true, severity: :warning, context: { workspace_id: workspace_id, channel_id: id })
   end
+
+  private
+    # Anyone in the channel we don't know yet, plus outside people we haven't
+    # refreshed in a day (no roster sync covers them).
+    def import_outside_people(source, token, slack_ids)
+      known = workspace.members.where(slack_user_id: slack_ids)
+      stale = known.where(outside: true).where(updated_at: ...OUTSIDE_FRESH_FOR.ago).pluck(:slack_user_id)
+      wanted = (slack_ids - known.pluck(:slack_user_id)) + stale
+      wanted.first(MAX_OUTSIDE_LOOKUPS).each do |slack_id|
+        person = source.person(token, slack_id)
+        next if person.nil? || (person[:deleted] && !known.exists?(slack_user_id: slack_id))
+
+        workspace.import_person(person).touch
+      end
+    end
 end
