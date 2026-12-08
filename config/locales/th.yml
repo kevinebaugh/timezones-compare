@@ -50,6 +50,8 @@ th:
       other: "%{count} คน"
     zones:
       other: "%{count} เขตเวลา"
+    without_zone:
+      other: "ไม่มีเขตเวลา: %{count}"
     everyone_note: "ทุกคนในเวิร์กสเปซ ยกเว้นแขกและบอท"
     more_groups: "กลุ่มอื่นๆ"
     filter_groups: "กรองกลุ่ม"

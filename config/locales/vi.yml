@@ -50,6 +50,8 @@ vi:
       other: "%{count} người"
     zones:
       other: "%{count} múi giờ"
+    without_zone:
+      other: "Không có múi giờ: %{count}"
     everyone_note: "Mọi người trong không gian làm việc, trừ khách và bot."
     more_groups: "Nhóm khác"
     filter_groups: "Lọc nhóm"

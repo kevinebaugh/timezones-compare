@@ -57,6 +57,11 @@ uk:
       few: "%{count} пояси"
       many: "%{count} поясів"
       other: "%{count} пояса"
+    without_zone:
+      one: "Без часового поясу: %{count}"
+      few: "Без часового поясу: %{count}"
+      many: "Без часового поясу: %{count}"
+      other: "Без часового поясу: %{count}"
     everyone_note: "Усі в робочому просторі, крім гостей і ботів."
     more_groups: "Інші групи"
     filter_groups: "Фільтрувати групи"

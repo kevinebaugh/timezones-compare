@@ -52,6 +52,9 @@ de:
     zones:
       one: "%{count} Zone"
       other: "%{count} Zonen"
+    without_zone:
+      one: "Ohne Zeitzone: %{count}"
+      other: "Ohne Zeitzone: %{count}"
     everyone_note: "Alle im Workspace, außer Gästen und Bots."
     more_groups: "Weitere Gruppen"
     filter_groups: "Gruppen filtern"

@@ -50,6 +50,8 @@ ja:
       other: "%{count}人"
     zones:
       other: "%{count}タイムゾーン"
+    without_zone:
+      other: "タイムゾーンなし: %{count}"
     everyone_note: "ゲストとボットを除く、ワークスペースの全員です。"
     more_groups: "その他のグループ"
     filter_groups: "グループを絞り込む"

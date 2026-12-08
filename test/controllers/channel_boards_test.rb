@@ -70,6 +70,7 @@ class ChannelBoardsTest < ActionDispatch::IntegrationTest
 
     get board_path("~random")
     assert_select ".tz-row", 1
+    assert_select "span", text: /#{Regexp.escape(I18n.t("boards.without_zone", count: 1))}/
     assert_select "section li.opacity-60", text: /Hana Partner\s*#{Regexp.escape(I18n.t("boards.no_time_zone"))}/
   end
 end

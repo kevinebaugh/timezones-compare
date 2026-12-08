@@ -52,6 +52,9 @@ el:
     zones:
       one: "%{count} ζώνη"
       other: "%{count} ζώνες"
+    without_zone:
+      one: "Χωρίς ζώνη ώρας: %{count}"
+      other: "Χωρίς ζώνη ώρας: %{count}"
     everyone_note: "Όλοι στον χώρο εργασίας, εκτός από επισκέπτες και bot."
     more_groups: "Περισσότερες ομάδες"
     filter_groups: "Φιλτράρισμα ομάδων"

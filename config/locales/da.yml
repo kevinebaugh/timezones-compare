@@ -52,6 +52,9 @@ da:
     zones:
       one: "%{count} zone"
       other: "%{count} zoner"
+    without_zone:
+      one: "Uden tidszone: %{count}"
+      other: "Uden tidszone: %{count}"
     everyone_note: "Alle i workspacet undtagen gæster og bots."
     more_groups: "Flere grupper"
     filter_groups: "Filtrér grupper"

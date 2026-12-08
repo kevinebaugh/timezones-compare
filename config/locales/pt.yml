@@ -52,6 +52,9 @@ pt:
     zones:
       one: "%{count} fuso"
       other: "%{count} fusos"
+    without_zone:
+      one: "Sem fuso horário: %{count}"
+      other: "Sem fuso horário: %{count}"
     everyone_note: "Todo o espaço de trabalho, exceto convidados e bots."
     more_groups: "Mais grupos"
     filter_groups: "Filtrar grupos"

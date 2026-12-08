@@ -52,6 +52,9 @@ tr:
     zones:
       one: "%{count} saat dilimi"
       other: "%{count} saat dilimi"
+    without_zone:
+      one: "Saat dilimi olmayan: %{count}"
+      other: "Saat dilimi olmayan: %{count}"
     everyone_note: "Misafirler ve botlar hariç çalışma alanındaki herkes."
     more_groups: "Diğer gruplar"
     filter_groups: "Grupları filtrele"

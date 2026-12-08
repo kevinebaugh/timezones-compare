@@ -60,6 +60,13 @@ ar:
       few: "%{count} مناطق زمنية"
       many: "%{count} منطقة زمنية"
       other: "%{count} منطقة زمنية"
+    without_zone:
+      zero: "بدون منطقة زمنية: %{count}"
+      one: "بدون منطقة زمنية: %{count}"
+      two: "بدون منطقة زمنية: %{count}"
+      few: "بدون منطقة زمنية: %{count}"
+      many: "بدون منطقة زمنية: %{count}"
+      other: "بدون منطقة زمنية: %{count}"
     everyone_note: "كل من في مساحة العمل، باستثناء الضيوف والروبوتات."
     more_groups: "مجموعات أخرى"
     filter_groups: "تصفية المجموعات"
