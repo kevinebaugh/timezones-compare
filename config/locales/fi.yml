@@ -83,6 +83,7 @@ fi:
     shared_toggle: "Aikavyöhykkeet nyt tai jakohetkellä"
     group_note: "Seuraa Slackin ryhmää @%{handle}."
     you: "%{name} (sinä)"
+    no_time_zone: "Ei jaa aikavyöhykettään"
     working_hours: "työaika %{from}–%{to}"
     no_working_hours: "työaikoja ei ole vielä asetettu"
   grid:

@@ -91,6 +91,7 @@ ar:
     shared_toggle: "المناطق الزمنية الآن أو كما تمت مشاركتها"
     group_note: "تعكس مجموعة ‎@%{handle} في Slack."
     you: "%{name} (أنت)"
+    no_time_zone: "لا يشارك منطقته الزمنية"
     working_hours: "ساعات العمل %{from}–%{to}"
     no_working_hours: "لم تُحدَّد ساعات عمل بعد"
   grid:

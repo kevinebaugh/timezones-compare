@@ -83,6 +83,7 @@ hu:
     shared_toggle: "Időzónák most vagy a megosztáskor"
     group_note: "A Slack @%{handle} csoportját tükrözi."
     you: "%{name} (te)"
+    no_time_zone: "Nem osztja meg az időzónáját"
     working_hours: "munkaidő: %{from}–%{to}"
     no_working_hours: "még nincs beállított munkaidő"
   grid:

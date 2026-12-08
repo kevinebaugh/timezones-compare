@@ -83,6 +83,7 @@ hi:
     shared_toggle: "टाइम ज़ोन अभी के या शेयर के समय के"
     group_note: "Slack के @%{handle} ग्रुप को दर्शाता है।"
     you: "%{name} (आप)"
+    no_time_zone: "अपना समय क्षेत्र साझा नहीं करते"
     working_hours: "काम के घंटे %{from}–%{to}"
     no_working_hours: "अभी तक काम के घंटे सेट नहीं हैं"
   grid:

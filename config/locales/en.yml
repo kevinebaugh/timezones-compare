@@ -85,6 +85,7 @@ en:
     shared_toggle: "Time zones now or as shared"
     group_note: "Mirrors the @%{handle} group in Slack."
     you: "%{name} (you)"
+    no_time_zone: "Doesn't share their time zone"
     working_hours: "working hours %{from}–%{to}"
     no_working_hours: "no working hours set yet"
   grid:

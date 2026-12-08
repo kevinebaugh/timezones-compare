@@ -88,6 +88,7 @@ pl:
     shared_toggle: "Strefy czasowe teraz lub w chwili udostępnienia"
     group_note: "Odzwierciedla grupę @%{handle} w Slacku."
     you: "%{name} (Ty)"
+    no_time_zone: "Nie udostępnia swojej strefy czasowej"
     working_hours: "godziny pracy %{from}–%{to}"
     no_working_hours: "brak ustawionych godzin pracy"
   grid:

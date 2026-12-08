@@ -81,6 +81,7 @@ ja:
     shared_toggle: "現在のタイムゾーンまたは共有時のタイムゾーン"
     group_note: "Slackの@%{handle}グループを反映しています。"
     you: "%{name}（あなた）"
+    no_time_zone: "タイムゾーンを共有していません"
     working_hours: "勤務時間 %{from}–%{to}"
     no_working_hours: "勤務時間はまだ未設定"
   grid:

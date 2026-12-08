@@ -88,6 +88,7 @@ uk:
     shared_toggle: "Часові пояси зараз або на момент надсилання"
     group_note: "Віддзеркалює групу @%{handle} у Slack."
     you: "%{name} (ви)"
+    no_time_zone: "Не ділиться своїм часовим поясом"
     working_hours: "робочі години %{from}–%{to}"
     no_working_hours: "робочі години ще не задано"
   grid:

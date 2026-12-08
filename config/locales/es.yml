@@ -83,6 +83,7 @@ es:
     shared_toggle: "Zonas horarias de ahora o como se compartieron"
     group_note: "Refleja el grupo @%{handle} de Slack."
     you: "%{name} (tú)"
+    no_time_zone: "No comparte su zona horaria"
     working_hours: "horario laboral %{from}–%{to}"
     no_working_hours: "aún sin horario laboral"
   grid:

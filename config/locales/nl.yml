@@ -83,6 +83,7 @@ nl:
     shared_toggle: "Tijdzones nu of zoals gedeeld"
     group_note: "Spiegelt de groep @%{handle} in Slack."
     you: "%{name} (jij)"
+    no_time_zone: "Deelt de tijdzone niet"
     working_hours: "werktijden %{from}–%{to}"
     no_working_hours: "nog geen werktijden ingesteld"
   grid:

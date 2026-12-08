@@ -83,6 +83,7 @@ tr:
     shared_toggle: "Saat dilimleri şimdi veya paylaşıldığı gibi"
     group_note: "Slack'teki @%{handle} grubunu yansıtır."
     you: "%{name} (siz)"
+    no_time_zone: "Saat dilimini paylaşmıyor"
     working_hours: "çalışma saatleri %{from}–%{to}"
     no_working_hours: "henüz çalışma saati belirlenmedi"
   grid:

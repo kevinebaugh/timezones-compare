@@ -83,6 +83,7 @@ nb:
     shared_toggle: "Tidssoner nå eller som delt"
     group_note: "Speiler gruppen @%{handle} i Slack."
     you: "%{name} (deg)"
+    no_time_zone: "Deler ikke tidssonen sin"
     working_hours: "arbeidstid %{from}–%{to}"
     no_working_hours: "ingen arbeidstid satt ennå"
   grid:

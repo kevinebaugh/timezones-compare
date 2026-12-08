@@ -87,4 +87,19 @@ class PeopleBoardsTest < ActionDispatch::IntegrationTest
     assert_select "a[href*='p=UKEV%2CUCONNECT']", 1
     assert_select "a[href*='UGUEST']", 0
   end
+
+  test "Slack Connect people who don't share a time zone are listed, but can't be picked" do
+    workspaces(:acme).members.create!(slack_user_id: "UHIDDEN", name: "Hana Partner", guest: true, outside: true)
+
+    get people_picker_path
+    assert_select "label.person-pick.is-unavailable input[value='UHIDDEN'][disabled]", 1
+    assert_select "label.person-pick.is-unavailable", text: /#{Regexp.escape(I18n.t("boards.no_time_zone"))}/
+    get people_search_path
+    assert_select "div.person-pick.is-unavailable[aria-disabled='true'][data-search-only='true']", text: /Hana Partner/
+    assert_select "a[href*='UHIDDEN']", 0
+
+    get board_path("people", p: "UKEV,UHIDDEN")
+    assert_response :success
+    assert_select ".tz-row", minimum: 1
+  end
 end

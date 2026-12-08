@@ -81,6 +81,7 @@ ko:
     shared_toggle: "지금 또는 공유 당시의 시간대"
     group_note: "Slack의 @%{handle} 그룹을 그대로 반영합니다."
     you: "%{name} (나)"
+    no_time_zone: "시간대를 공유하지 않음"
     working_hours: "근무 시간 %{from}–%{to}"
     no_working_hours: "아직 근무 시간이 설정되지 않음"
   grid:
