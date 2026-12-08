@@ -55,6 +55,10 @@ hr:
       one: "%{count} zona"
       few: "%{count} zone"
       other: "%{count} zona"
+    without_zone:
+      one: "Bez vremenske zone: %{count}"
+      few: "Bez vremenske zone: %{count}"
+      other: "Bez vremenske zone: %{count}"
     everyone_note: "Svi u radnom prostoru, osim gostiju i botova."
     more_groups: "Više grupa"
     filter_groups: "Filtriraj grupe"

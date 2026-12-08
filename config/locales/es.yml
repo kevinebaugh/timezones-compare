@@ -52,6 +52,9 @@ es:
     zones:
       one: "%{count} zona"
       other: "%{count} zonas"
+    without_zone:
+      one: "Sin zona horaria: %{count}"
+      other: "Sin zona horaria: %{count}"
     everyone_note: "Todo el espacio de trabajo, salvo invitados y bots."
     more_groups: "Más grupos"
     filter_groups: "Filtrar grupos"

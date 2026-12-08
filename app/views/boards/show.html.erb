@@ -3,7 +3,7 @@
 <div class="flex flex-col gap-6">
   <div class="flex items-center gap-3 min-w-0">
     <%= render "boards/tabs", boards: @boards, current: @board, others: @others %>
-    <span class="ms-auto shrink-0 text-sm text-muted hidden sm:inline"><%= t("boards.people", count: @members.size) %> · <%= t("boards.zones", count: @grid.rows.size) %></span>
+    <span class="ms-auto shrink-0 text-sm text-muted hidden sm:inline"><%= t("boards.people", count: @members.size) %> · <%= t("boards.zones", count: @grid.rows.size) %><% if @without_zone.any? && !@as_shared %> · <%= t("boards.without_zone", count: @without_zone.size) %><% end %></span>
   </div>
 
   <% if @shared_at %>

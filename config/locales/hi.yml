@@ -52,6 +52,9 @@ hi:
     zones:
       one: "%{count} ज़ोन"
       other: "%{count} ज़ोन"
+    without_zone:
+      one: "बिना समय क्षेत्र: %{count}"
+      other: "बिना समय क्षेत्र: %{count}"
     everyone_note: "वर्कस्पेस के सभी लोग, मेहमानों और बॉट को छोड़कर।"
     more_groups: "और ग्रुप"
     filter_groups: "ग्रुप फ़िल्टर करें"

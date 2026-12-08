@@ -52,6 +52,9 @@ fi:
     zones:
       one: "%{count} vyöhyke"
       other: "%{count} vyöhykettä"
+    without_zone:
+      one: "Ilman aikavyöhykettä: %{count}"
+      other: "Ilman aikavyöhykettä: %{count}"
     everyone_note: "Kaikki työtilan jäsenet paitsi vieraat ja botit."
     more_groups: "Lisää ryhmiä"
     filter_groups: "Suodata ryhmiä"

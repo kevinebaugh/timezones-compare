@@ -55,6 +55,10 @@ cs:
       one: "%{count} pásmo"
       few: "%{count} pásma"
       other: "%{count} pásem"
+    without_zone:
+      one: "Bez časového pásma: %{count}"
+      few: "Bez časového pásma: %{count}"
+      other: "Bez časového pásma: %{count}"
     everyone_note: "Všichni v pracovním prostoru kromě hostů a botů."
     more_groups: "Další skupiny"
     filter_groups: "Filtrovat skupiny"

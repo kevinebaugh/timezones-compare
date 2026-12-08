@@ -52,6 +52,9 @@ nb:
     zones:
       one: "%{count} sone"
       other: "%{count} soner"
+    without_zone:
+      one: "Uten tidssone: %{count}"
+      other: "Uten tidssone: %{count}"
     everyone_note: "Alle i arbeidsområdet, unntatt gjester og roboter."
     more_groups: "Flere grupper"
     filter_groups: "Filtrer grupper"

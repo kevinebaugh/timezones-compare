@@ -52,6 +52,9 @@ ca:
     zones:
       one: "%{count} zona"
       other: "%{count} zones"
+    without_zone:
+      one: "Sense zona horària: %{count}"
+      other: "Sense zona horària: %{count}"
     everyone_note: "Tothom de l’espai de treball, excepte convidats i bots."
     more_groups: "Més grups"
     filter_groups: "Filtra els grups"

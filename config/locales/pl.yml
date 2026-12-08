@@ -57,6 +57,11 @@ pl:
       few: "%{count} strefy"
       many: "%{count} stref"
       other: "%{count} strefy"
+    without_zone:
+      one: "Bez strefy czasowej: %{count}"
+      few: "Bez strefy czasowej: %{count}"
+      many: "Bez strefy czasowej: %{count}"
+      other: "Bez strefy czasowej: %{count}"
     everyone_note: "Wszyscy w przestrzeni roboczej oprócz gości i botów."
     more_groups: "Więcej grup"
     filter_groups: "Filtruj grupy"

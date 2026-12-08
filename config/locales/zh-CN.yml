@@ -50,6 +50,8 @@ zh-CN:
       other: "%{count} 人"
     zones:
       other: "%{count} 个时区"
+    without_zone:
+      other: "无时区：%{count}"
     everyone_note: "工作区中的所有人，不含访客和机器人。"
     more_groups: "更多群组"
     filter_groups: "筛选群组"

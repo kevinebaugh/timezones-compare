@@ -52,6 +52,9 @@ he:
     zones:
       one: "אזור זמן אחד"
       other: "%{count} אזורי זמן"
+    without_zone:
+      one: "ללא אזור זמן: %{count}"
+      other: "ללא אזור זמן: %{count}"
     everyone_note: "כל מי שבסביבת העבודה, חוץ מאורחים ובוטים."
     more_groups: "קבוצות נוספות"
     filter_groups: "סינון קבוצות"

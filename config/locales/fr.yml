@@ -52,6 +52,9 @@ fr:
     zones:
       one: "%{count} fuseau"
       other: "%{count} fuseaux"
+    without_zone:
+      one: "Sans fuseau horaire : %{count}"
+      other: "Sans fuseau horaire : %{count}"
     everyone_note: "Tout l’espace de travail, sauf les invités et les bots."
     more_groups: "Autres groupes"
     filter_groups: "Filtrer les groupes"

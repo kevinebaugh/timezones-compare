@@ -50,6 +50,8 @@ ms:
       other: "%{count} orang"
     zones:
       other: "%{count} zon"
+    without_zone:
+      other: "Tanpa zon waktu: %{count}"
     everyone_note: "Semua orang dalam ruang kerja, kecuali tetamu dan bot."
     more_groups: "Lagi kumpulan"
     filter_groups: "Tapis kumpulan"

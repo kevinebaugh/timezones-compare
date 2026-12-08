@@ -50,6 +50,8 @@ ko:
       other: "%{count}명"
     zones:
       other: "시간대 %{count}개"
+    without_zone:
+      other: "시간대 없음: %{count}"
     everyone_note: "게스트와 봇을 제외한 워크스페이스의 모든 사람입니다."
     more_groups: "다른 그룹"
     filter_groups: "그룹 필터"

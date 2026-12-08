@@ -52,6 +52,9 @@ hu:
     zones:
       one: "%{count} zóna"
       other: "%{count} zóna"
+    without_zone:
+      one: "Időzóna nélkül: %{count}"
+      other: "Időzóna nélkül: %{count}"
     everyone_note: "Mindenki a munkaterületről, kivéve a vendégeket és a botokat."
     more_groups: "További csoportok"
     filter_groups: "Csoportok szűrése"

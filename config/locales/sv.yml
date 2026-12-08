@@ -52,6 +52,9 @@ sv:
     zones:
       one: "%{count} zon"
       other: "%{count} zoner"
+    without_zone:
+      one: "Utan tidszon: %{count}"
+      other: "Utan tidszon: %{count}"
     everyone_note: "Alla i arbetsytan, utom gäster och bottar."
     more_groups: "Fler grupper"
     filter_groups: "Filtrera grupper"

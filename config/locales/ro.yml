@@ -54,6 +54,10 @@ ro:
       one: "%{count} fus"
       few: "%{count} fusuri"
       other: "%{count} de fusuri"
+    without_zone:
+      one: "Fără fus orar: %{count}"
+      few: "Fără fus orar: %{count}"
+      other: "Fără fus orar: %{count}"
     everyone_note: "Toată lumea din spațiul de lucru, în afară de invitați și boți."
     more_groups: "Mai multe grupuri"
     filter_groups: "Filtrează grupurile"
