@@ -1,10 +1,17 @@
 <%# locals: (member:, checked:, label: member.label) %>
-<label class="group-item person-pick" data-groups-filter-target="item" data-name="<%= [ member.label, member.display_name ].compact.join(" ").downcase %>">
-  <input type="checkbox" name="p[]" value="<%= member.slack_user_id %>" <%= "checked" if checked %>
+<%# Slack Connect people whose org doesn't share their time zone are listed,
+    so you can see why they're missing, but can't be picked. %>
+<% unknown = member.tz.blank? %>
+<label class="group-item person-pick<%= " is-unavailable" if unknown %>" data-groups-filter-target="item" data-name="<%= [ member.label, member.display_name ].compact.join(" ").downcase %>">
+  <input type="checkbox" name="p[]" value="<%= member.slack_user_id %>" <%= "checked" if checked && !unknown %> <%= "disabled" if unknown %>
          data-action="people-pick#count">
   <%= avatar(member) %>
   <span class="min-w-0 flex-1">
     <span class="block truncate"><%= label %></span>
-    <span class="block text-xs text-faint truncate" data-controller="zone-name" data-zone-name-tz-value="<%= member.tz %>"><%= member.zone_name %></span>
+    <% if unknown %>
+      <span class="block text-xs text-faint truncate"><%= t("boards.no_time_zone") %></span>
+    <% else %>
+      <span class="block text-xs text-faint truncate" data-controller="zone-name" data-zone-name-tz-value="<%= member.tz %>"><%= member.zone_name %></span>
+    <% end %>
   </span>
 </label>

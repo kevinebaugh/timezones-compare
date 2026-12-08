@@ -83,6 +83,7 @@ he:
     shared_toggle: "אזורי זמן עכשיו או כפי ששותפו"
     group_note: "משקף את הקבוצה ‎@%{handle} ב-Slack."
     you: "%{name} (את/ה)"
+    no_time_zone: "לא משתף את אזור הזמן"
     working_hours: "שעות עבודה %{from}–%{to}"
     no_working_hours: "עדיין לא הוגדרו שעות עבודה"
   grid:

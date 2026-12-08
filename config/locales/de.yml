@@ -83,6 +83,7 @@ de:
     shared_toggle: "Zeitzonen jetzt oder wie geteilt"
     group_note: "Spiegelt die Gruppe @%{handle} in Slack."
     you: "%{name} (du)"
+    no_time_zone: "Teilt die Zeitzone nicht"
     working_hours: "Arbeitszeit %{from}–%{to}"
     no_working_hours: "noch keine Arbeitszeiten festgelegt"
   grid:

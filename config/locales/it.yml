@@ -83,6 +83,7 @@ it:
     shared_toggle: "Fusi orari di ora o come condivisi"
     group_note: "Rispecchia il gruppo @%{handle} in Slack."
     you: "%{name} (tu)"
+    no_time_zone: "Non condivide il proprio fuso orario"
     working_hours: "orario di lavoro %{from}–%{to}"
     no_working_hours: "nessun orario di lavoro ancora impostato"
   grid:

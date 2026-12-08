@@ -14,6 +14,9 @@ class Member < ApplicationRecord
   # Who "Compare people" offers: colleagues, plus Slack Connect people from
   # other orgs in shared channels (but not this workspace's own guests).
   scope :comparable, -> { people.where(guest: false).or(people.where(outside: true)) }
+  # Listed in "Compare people": the comparable, plus Slack Connect people whose
+  # org doesn't share their time zone (shown, but can't be picked).
+  scope :listable, -> { comparable.or(where(deleted: false, is_bot: false, outside: true, tz: nil)) }
   scope :alphabetical, -> { order(Arel.sql("LOWER(name)")) }
 
   DEPARTED_NAME = "Former member".freeze

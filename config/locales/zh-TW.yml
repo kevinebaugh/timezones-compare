@@ -81,6 +81,7 @@ zh-TW:
     shared_toggle: "現在或分享時的時區"
     group_note: "與 Slack 中的 @%{handle} 使用者群組保持一致。"
     you: "%{name}（你）"
+    no_time_zone: "未分享其時區"
     working_hours: "工作時間 %{from}–%{to}"
     no_working_hours: "尚未設定工作時間"
   grid:

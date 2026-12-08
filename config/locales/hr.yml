@@ -86,6 +86,7 @@ hr:
     shared_toggle: "Vremenske zone sada ili pri dijeljenju"
     group_note: "Prati grupu @%{handle} u Slacku."
     you: "%{name} (vi)"
+    no_time_zone: "Ne dijeli svoju vremensku zonu"
     working_hours: "radno vrijeme %{from}–%{to}"
     no_working_hours: "radno vrijeme još nije postavljeno"
   grid:

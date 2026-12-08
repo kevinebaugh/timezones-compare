@@ -81,6 +81,7 @@ th:
     shared_toggle: "เขตเวลาตอนนี้หรือตามที่แชร์"
     group_note: "ตรงกับกลุ่ม @%{handle} ใน Slack"
     you: "%{name} (คุณ)"
+    no_time_zone: "ไม่ได้แชร์เขตเวลา"
     working_hours: "เวลาทำงาน %{from}–%{to}"
     no_working_hours: "ยังไม่ได้ตั้งเวลาทำงาน"
   grid:

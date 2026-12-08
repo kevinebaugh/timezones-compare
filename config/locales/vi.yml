@@ -81,6 +81,7 @@ vi:
     shared_toggle: "Múi giờ hiện tại hoặc như lúc chia sẻ"
     group_note: "Phản ánh nhóm @%{handle} trong Slack."
     you: "%{name} (bạn)"
+    no_time_zone: "Không chia sẻ múi giờ"
     working_hours: "giờ làm việc %{from}–%{to}"
     no_working_hours: "chưa đặt giờ làm việc"
   grid:

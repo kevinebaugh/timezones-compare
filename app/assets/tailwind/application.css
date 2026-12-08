@@ -595,6 +595,8 @@ button.menu-item:hover { background: var(--bg); }
 .person-pick { justify-content: flex-start; cursor: pointer; }
 .person-pick input { accent-color: var(--ink); flex-shrink: 0; }
 .person-pick .avatar { width: 1.5rem; height: 1.5rem; font-size: 0.6rem; }
+.person-pick.is-unavailable { cursor: default; opacity: 0.55; }
+.person-pick.is-unavailable:hover { background: transparent; }
 .person-pick:has(input:checked) { background: var(--bg); }
 .pick-divider { border: 0; border-top: 1px solid var(--line); margin: 0.3rem 0.55rem; }
 .people-pick-footer {

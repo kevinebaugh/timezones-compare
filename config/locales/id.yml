@@ -81,6 +81,7 @@ id:
     shared_toggle: "Zona waktu sekarang atau saat dibagikan"
     group_note: "Mencerminkan grup @%{handle} di Slack."
     you: "%{name} (Anda)"
+    no_time_zone: "Tidak membagikan zona waktunya"
     working_hours: "jam kerja %{from}–%{to}"
     no_working_hours: "belum ada jam kerja"
   grid:

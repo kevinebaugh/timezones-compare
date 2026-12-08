@@ -83,6 +83,7 @@ pt:
     shared_toggle: "Fusos horários de agora ou como partilhados"
     group_note: "Reflete o grupo @%{handle} no Slack."
     you: "%{name} (eu)"
+    no_time_zone: "Não partilha o fuso horário"
     working_hours: "horário de trabalho %{from}–%{to}"
     no_working_hours: "ainda sem horário de trabalho definido"
   grid:

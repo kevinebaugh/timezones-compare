@@ -83,6 +83,7 @@ el:
     shared_toggle: "Ζώνες ώρας τώρα ή όπως κοινοποιήθηκαν"
     group_note: "Αντικατοπτρίζει την ομάδα @%{handle} στο Slack."
     you: "%{name} (εσείς)"
+    no_time_zone: "Δεν κοινοποιεί τη ζώνη ώρας του"
     working_hours: "ώρες εργασίας %{from}–%{to}"
     no_working_hours: "δεν έχουν οριστεί ακόμη ώρες εργασίας"
   grid:

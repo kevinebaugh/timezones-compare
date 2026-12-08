@@ -28,7 +28,7 @@ export default class extends Controller {
   }
 
   open(event) {
-    const first = this.itemTargets.find((item) => !item.hidden)
+    const first = this.itemTargets.find((item) => !item.hidden && item.getAttribute("aria-disabled") !== "true")
     if (!first) return
     event.preventDefault()
     first.click()

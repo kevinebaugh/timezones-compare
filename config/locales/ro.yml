@@ -85,6 +85,7 @@ ro:
     shared_toggle: "Fusuri orare acum sau ca la distribuire"
     group_note: "Reflectă grupul @%{handle} din Slack."
     you: "%{name} (tu)"
+    no_time_zone: "Nu își partajează fusul orar"
     working_hours: "program de lucru %{from}–%{to}"
     no_working_hours: "niciun program de lucru setat încă"
   grid:

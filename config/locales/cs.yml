@@ -86,6 +86,7 @@ cs:
     shared_toggle: "Časová pásma teď nebo v době sdílení"
     group_note: "Odpovídá skupině @%{handle} ve Slacku."
     you: "%{name} (vy)"
+    no_time_zone: "Nesdílí své časové pásmo"
     working_hours: "pracovní doba %{from}–%{to}"
     no_working_hours: "pracovní doba zatím není nastavená"
   grid:
