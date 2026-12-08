@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_21_170045) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_120000) do
   create_table "board_visits", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "board_key", null: false
@@ -87,6 +87,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_21_170045) do
     t.datetime "updated_at", null: false
     t.boolean "guest", default: false, null: false
     t.string "email"
+    t.boolean "outside", default: false, null: false
     t.index ["workspace_id", "slack_user_id"], name: "index_members_on_workspace_id_and_slack_user_id", unique: true
     t.index ["workspace_id"], name: "index_members_on_workspace_id"
   end

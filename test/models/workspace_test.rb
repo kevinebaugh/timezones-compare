@@ -61,6 +61,14 @@ class WorkspaceTest < ActiveSupport::TestCase
     assert Group.exists?(groups(:leadership).id)
   end
 
+  test "sync_availability! skips people from other orgs" do
+    @workspace.members.create!(slack_user_id: "UPARTNER", name: "Sam", tz: "Europe/London", guest: true, outside: true)
+    stub_slack("dnd.teamInfo", ok: true, users: {})
+    @workspace.sync_availability!
+    assert_requested(:post, "https://slack.com/api/dnd.teamInfo") { |req| !req.body.include?("UPARTNER") }
+    assert_not_requested(:post, "https://slack.com/api/dnd.teamInfo") { |req| req.body.include?("UPARTNER") }
+  end
+
   test "sync_availability! stores everyone's notification schedule in one batched call" do
     stub_slack("dnd.teamInfo", ok: true, users: {
       "UNOOR" => { dnd_enabled: true, next_dnd_start_ts: Time.utc(2026, 10, 16, 21).to_i, next_dnd_end_ts: Time.utc(2026, 10, 17, 7).to_i }

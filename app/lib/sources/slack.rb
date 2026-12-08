@@ -103,6 +103,16 @@ module Sources
       ids.first(limit)
     end
 
+    # One person by Slack id, including people from other orgs in shared
+    # channels (users.list leaves them out). nil when Slack won't say.
+    def person(token, external_id)
+      normalize(call("users.info", token, user: external_id).fetch("user"))
+    rescue AuthError, MissingScope, RateLimited
+      raise
+    rescue Error
+      nil
+    end
+
     # Slack ids of the public channels the token's own person is in.
     def my_channels(token)
       ids = []

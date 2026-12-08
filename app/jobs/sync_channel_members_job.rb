@@ -6,8 +6,6 @@ class SyncChannelMembersJob < ApplicationJob
   def perform(channel)
     return unless channel.members_stale?
 
-    channel.workspace.with_source_token do |token|
-      channel.import_members!(Sources::Slack.new.channel_members(token, channel.slack_channel_id, limit: Channel::MAX_MEMBERS))
-    end
+    channel.workspace.with_source_token { channel.refresh_members!(it) }
   end
 end
