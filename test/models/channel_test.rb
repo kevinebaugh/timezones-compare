@@ -45,12 +45,12 @@ class ChannelTest < ActiveSupport::TestCase
                  headers: { "Content-Type" => "application/json" })
 
     design.ensure_members!(token_user: @kev)
-    luke = @workspace.members.find_by!(slack_user_id: "UPARTNER")
-    assert luke.outside? && luke.guest?
-    assert_equal "Europe/London", luke.tz
-    assert_includes Board.from_channel(@kev, design).members, luke
-    assert_not_includes Board.everyone(@kev).members, luke
-    assert_not_includes @workspace.members.colleagues, luke
+    partner = @workspace.members.find_by!(slack_user_id: "UPARTNER")
+    assert partner.outside? && partner.guest?
+    assert_equal "Europe/London", partner.tz
+    assert_includes Board.from_channel(@kev, design).members, partner
+    assert_not_includes Board.everyone(@kev).members, partner
+    assert_not_includes @workspace.members.colleagues, partner
   end
 
   test "outside people are refreshed after a day, not on every sync" do
