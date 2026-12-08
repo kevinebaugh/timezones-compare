@@ -62,4 +62,14 @@ class ChannelBoardsTest < ActionDispatch::IntegrationTest
     get board_path("everyone")
     assert_equal %w[announcements random], css_select(".group-item[data-section='channels']").map { it.text[/#\s*(\S+)/, 1] }
   end
+
+  test "Slack Connect people without a shared time zone are listed under the grid, not on it" do
+    hidden = @workspace.members.create!(slack_user_id: "UHIDDEN", name: "Hana Partner", guest: true, outside: true)
+    @random.channel_memberships.create!(member: hidden)
+    @random.channel_memberships.create!(member: members(:noor))
+
+    get board_path("~random")
+    assert_select ".tz-row", 1
+    assert_select "section li.opacity-60", text: /Hana Partner\s*#{Regexp.escape(I18n.t("boards.no_time_zone"))}/
+  end
 end

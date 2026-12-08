@@ -1,4 +1,4 @@
-<%# locals: (board:, members:) %>
+<%# locals: (board:, members:, without_zone: []) %>
 <% shown = members.sort_by { [ it.zone&.current_period&.observed_utc_offset || 0, it.label.downcase ] } %>
 <section class="surface p-4 sm:p-5">
   <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
@@ -31,6 +31,16 @@
               <span class="text-faint">· <%= t("boards.no_working_hours") %></span>
             <% end %>
           </div>
+        </div>
+      </li>
+    <% end %>
+    <%# Slack Connect people whose org doesn't share their time zone. %>
+    <% without_zone.each do |member| %>
+      <li class="flex items-center gap-3 py-2 border-b opacity-60" style="border-color: var(--line)">
+        <%= avatar(member) %>
+        <div class="min-w-0 flex-1">
+          <div class="text-sm font-medium truncate"><%= member.label %></div>
+          <div class="text-xs text-faint truncate"><%= t("boards.no_time_zone") %></div>
         </div>
       </li>
     <% end %>

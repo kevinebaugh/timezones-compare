@@ -10,6 +10,7 @@ class BoardsController < ApplicationController
     @boards = Board.all_for(Current.user)
     @others = Board.others_for(Current.user, tabs: @boards)
     @members = @board.members.alphabetical.to_a
+    @without_zone = @board.members_without_zone.alphabetical.to_a
     @grid = Grid.new(members: @members, reference_tz: grid_tz(Current.user.tz), date: grid_date)
     compare_with_shared_link
     @guests = calendar_guests
