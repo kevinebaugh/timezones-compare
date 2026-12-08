@@ -19,6 +19,16 @@ class ChannelTest < ActiveSupport::TestCase
     assert_not Channel.exists?(gone.id)
   end
 
+  test "roster sync loads members of channels shared with other orgs, about daily" do
+    stub_slack("users.list", ok: true, members: [ slack_user("UKEV", name: "Kev", tz: "America/Los_Angeles") ])
+    stub_slack("conversations.list", ok: true, channels: [ { id: "CDESIGN", name: "design", num_members: 3 },
+                                                           { id: "CSHARED", name: "partner", num_members: 5, is_ext_shared: true } ])
+    assert_enqueued_jobs(1, only: SyncChannelMembersJob) { @workspace.sync_roster! }
+
+    @workspace.channels.find_by!(name: "partner").update!(members_synced_at: 1.hour.ago)
+    assert_no_enqueued_jobs(only: SyncChannelMembersJob) { @workspace.sync_roster! }
+  end
+
   test "without channels:read, the channel list is left alone" do
     design
     stub_slack("users.list", ok: true, members: [ slack_user("UKEV", name: "Kev", tz: "America/Los_Angeles") ])

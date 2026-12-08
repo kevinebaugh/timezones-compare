@@ -74,4 +74,17 @@ class PeopleBoardsTest < ActionDispatch::IntegrationTest
     assert_select "a[data-name='priya rao'][href='/boards/people?p=UKEV%2CUPRIYA']"
     assert_select "a[href*='p=UKEV%2CUKEV']", 0, "never me"
   end
+
+  test "Slack Connect people from shared channels can be compared; our own guests can't" do
+    acme = workspaces(:acme)
+    acme.members.create!(slack_user_id: "UCONNECT", name: "Sam Partner", tz: "Europe/London", guest: true, outside: true)
+    acme.members.create!(slack_user_id: "UGUEST", name: "Gus Guest", tz: "Europe/Paris", guest: true)
+
+    get people_picker_path
+    assert_select "input[value='UCONNECT']", 1
+    assert_select "input[value='UGUEST']", 0
+    get people_search_path
+    assert_select "a[href*='p=UKEV%2CUCONNECT']", 1
+    assert_select "a[href*='UGUEST']", 0
+  end
 end

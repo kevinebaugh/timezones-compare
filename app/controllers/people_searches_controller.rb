@@ -4,6 +4,6 @@
 class PeopleSearchesController < ApplicationController
   def show
     @me = Current.user.member
-    @people = Current.user.workspace.members.colleagues.where.not(id: @me.id).alphabetical
+    @people = Current.user.workspace.members.comparable.where.not(id: @me.id).alphabetical
   end
 end

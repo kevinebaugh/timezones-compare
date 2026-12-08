@@ -83,7 +83,7 @@ module Sources
       cursor = nil
       loop do
         body = call("conversations.list", token, types: "public_channel", exclude_archived: true, limit: 1000, cursor:)
-        list.concat(body.fetch("channels", []).map { { external_id: it.fetch("id"), name: it.fetch("name"), num_members: it["num_members"].to_i } })
+        list.concat(body.fetch("channels", []).map { { external_id: it.fetch("id"), name: it.fetch("name"), num_members: it["num_members"].to_i, shared: it["is_ext_shared"] == true } })
         cursor = body.dig("response_metadata", "next_cursor").presence
         break if cursor.nil? || list.size >= MAX_CHANNELS * 3
       end
