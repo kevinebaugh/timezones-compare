@@ -137,4 +137,14 @@ class Board
       scope.where(id: channel.channel_memberships.select(:member_id))
     end
   end
+
+  # Slack Connect people in this group or channel whose org doesn't share
+  # their time zone: listed under the grid, but they can't be placed on it.
+  def members_without_zone
+    memberships = group&.group_memberships || channel&.channel_memberships
+    return Member.none unless memberships
+
+    @user.workspace.members.where(deleted: false, is_bot: false, outside: true, tz: nil)
+         .where(id: memberships.select(:member_id))
+  end
 end

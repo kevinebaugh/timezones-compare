@@ -3,7 +3,7 @@
 - date: 2026-12-08
   changes:
     - kind: improved
-      text: "Slack Connect people whose organization doesn't share their time zone are now listed in \"Compare people\" and search, greyed out and marked \"Doesn't share their time zone\", so you know why you can't compare with them."
+      text: "Slack Connect people whose organization doesn't share their time zone are now listed in \"Compare people\" and search, greyed out and marked \"Doesn't share their time zone\", so you know why you can't compare with them. Channel boards list them under the grid the same way."
     - kind: improved
       text: "\"Compare people\" and the groups and channels menu now find Slack Connect people from other organizations in your shared channels. They load in the background, so nobody has to open the channel first."
     - kind: improved
