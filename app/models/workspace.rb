@@ -93,6 +93,7 @@ class Workspace < ApplicationRecord
       import_channels(rooms) if rooms
       update!(roster_synced_at: Time.current)
     end
+    refresh_shared_channels(rooms) if rooms
     true
   end
 
@@ -155,6 +156,17 @@ class Workspace < ApplicationRecord
   end
 
   private
+    # Slack Connect people aren't in the roster; they're found through the
+    # shared channels they're in, refreshed about daily.
+    def refresh_shared_channels(rooms)
+      ids = rooms.select { it[:shared] }.map { it[:external_id] }
+      channels.where(slack_channel_id: ids).find_each do |channel|
+        next unless channel.members_synced_at.nil? || channel.members_synced_at < Channel::OUTSIDE_FRESH_FOR.ago
+
+        SyncChannelMembersJob.perform_later(channel)
+      end
+    end
+
     # True for the first caller in each window (an atomic write-if-absent in
     # the shared cache), so a burst of page loads queues a single refresh.
     def claim_refresh(kind)

@@ -11,6 +11,9 @@ class Member < ApplicationRecord
 
   scope :people, -> { where(deleted: false, is_bot: false).where.not(tz: nil) }
   scope :colleagues, -> { people.where(guest: false) }
+  # Who "Compare people" offers: colleagues, plus Slack Connect people from
+  # other orgs in shared channels (but not this workspace's own guests).
+  scope :comparable, -> { people.where(guest: false).or(people.where(outside: true)) }
   scope :alphabetical, -> { order(Arel.sql("LOWER(name)")) }
 
   DEPARTED_NAME = "Former member".freeze

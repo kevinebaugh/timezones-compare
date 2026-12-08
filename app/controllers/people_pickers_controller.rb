@@ -7,7 +7,7 @@ class PeoplePickersController < ApplicationController
     @me = Current.user.member
     # You're ticked for a new comparison, and as the link has it when editing one.
     @me_picked = @picked.empty? || @picked.include?(@me.slack_user_id)
-    picked, @rest = Current.user.workspace.members.colleagues.where.not(id: @me.id).alphabetical
+    picked, @rest = Current.user.workspace.members.comparable.where.not(id: @me.id).alphabetical
                            .partition { @picked.include?(it.slack_user_id) }
     @picked_people = picked
   end
