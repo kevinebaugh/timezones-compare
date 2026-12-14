@@ -61,7 +61,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "faraday", "~> 2.15"
+gem "faraday", "~> 2.16"
 
 group :test do
   gem "webmock"
